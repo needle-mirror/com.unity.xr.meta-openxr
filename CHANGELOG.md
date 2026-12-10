@@ -8,6 +8,26 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [7.0.0-pre.2] - 2026-12-10
+
+### Added
+
+- Added an override of `XRPlaneSubsystem.Provider.GetPlaneGeometry` to the Meta OpenXR plane subsystem.
+- Added support for [XRPlaneSubsystemDescriptor.supportedGeometry](xref:UnityEngine.XR.ARSubsystems.XRPlaneSubsystemDescriptor.supportedGeometry). When the [plane provider type](xref:meta-openxr-planes#plane-provider-type) is set to `Xr Meta Spatial Entity Room Mesh`, planes supply a triangle mesh instead of boundary vertices. Refer to [Plane geometry](xref:meta-openxr-planes#plane-geometry) for more information.
+- Added a Meta OpenXR provider for Adaptive Performance, available when the Adaptive Performance Android package is installed. It extends the Android provider with CPU and GPU utilization from the frame times that the Meta Quest OpenXR runtime reports. When the runtime doesn't report the app's CPU time, CPU utilization uses the CPU frame time from Frame Timing Stats. To use the provider, select **Meta OpenXR Provider** for Android in the **Adaptive Performance** settings or in the Meta Quest build profile. Its settings are under **Adaptive Performance** > **Meta OpenXR**.
+- Added **Meta Quest Support** project validation rules for the Meta OpenXR provider for Adaptive Performance. An optional rule installs the Adaptive Performance Android package that the provider needs, for Meta Quest projects with Adaptive Performance enabled. Another rule enables **Frame Timing Stats** when the provider is selected, which its CPU utilization and the Android provider's performance hints use.
+
+### Changed
+
+- Changed the `AlphaBlendExtension.OnDestroy` override to `protected` to match its base method in XR Composition Layers 7.0.0-pre.2.
+- Changed the minimum dependency version of XR Composition Layers from 7.0.0-pre.1 to 7.0.0-pre.2.
+- Changed the soft shadows project validation rule to check only the Universal Render Pipeline asset. Unity 7000.0 doesn't support the Built-in Render Pipeline, and the rule no longer reads or sets `QualitySettings.shadows`, which is obsolete as of Unity 7000.0.0a22.
+- Changed the Passthrough pre-splash screen to depend only on the **Passthrough Pre Splash Screen** setting of the **Meta Quest: Camera (Passthrough)** feature. Earlier versions also added it to the Android manifest when the XR Composition Layers splash screen used a Passthrough background. To keep the Passthrough pre-splash screen, enable the **Meta Quest: Camera (Passthrough)** feature and turn on its **Passthrough Pre Splash Screen** setting. For more information, refer to [Enable Passthrough pre-splash screen](xref:meta-openxr-camera-passthrough#pre-splash-screen).
+
+### Fixed
+
+- Fixed a crash on the CoreCLR scripting backend when entering Play mode a second time in a project that uses Meta Quest features such as Boundary Visibility. The callback delegates passed to the native plug-in are now kept alive, so the garbage collector can no longer free them while native code still holds their function pointers.
+
 ## [7.0.0-pre.1] - 2026-11-14
 
 ### Changed
@@ -21,7 +41,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Removed
 
-- Removed the session subsystem's implementation of session availability checks, because `XRSessionSubsystem.GetAvailabilityAsync` is obsolete as of AR Foundation 7.0. To check whether a session is supported on the device, call [XRResultStatus.IsSuccess](xref:UnityEngine.XR.ARSubsystems.XRResultStatus.IsSuccess) on the result of [TryStartAsync](xref:UnityEngine.XR.ARSubsystems.XRSubsystem`3.TryStartAsync*) instead.
+- Removed the session subsystem's implementation of session availability checks, because `XRSessionSubsystem.GetAvailabilityAsync` is obsolete as of AR Foundation 7.0. To check whether a session is supported on the device, call [XRResultStatus.IsSuccess](xref:UnityEngine.XR.ARSubsystems.XRResultStatus.IsSuccess) on the result of [TryStartAsync](xref:UnityEngine.XR.ARSubsystems.XRSubsystem`3.TryStartAsync*) instead. For more information, refer to [Upgrade to OpenXR Meta 7.0](xref:meta-openxr-upgrade-guide-7-0).
 
 ### Fixed
 

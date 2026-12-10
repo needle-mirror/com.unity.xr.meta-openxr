@@ -45,14 +45,32 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
         delegate void StartAsyncDelegate(XRResultStatus resultStatus, SerializableGuid advertisingId);
         delegate void StopDelegate(XRResultStatus resultStatus);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StartAsyncDelegate s_OnStartAsyncCompleteDelegate = OnStartAsyncComplete;
+
         static readonly IntPtr s_StartAsyncCallback =
-            Marshal.GetFunctionPointerForDelegate((StartAsyncDelegate)OnStartAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnStartAsyncCompleteDelegate);
+
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StopDelegate s_OnStopAsyncCompleteDelegate = OnStopAsyncComplete;
 
         static readonly IntPtr s_StopAsyncCallback =
-            Marshal.GetFunctionPointerForDelegate((StopDelegate)OnStopAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnStopAsyncCompleteDelegate);
+
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StopDelegate s_OnAdvertisementStoppedDelegate = OnAdvertisementStopped;
 
         static readonly IntPtr s_AdvertisementStoppedCallback =
-            Marshal.GetFunctionPointerForDelegate((StopDelegate)OnAdvertisementStopped);
+            Marshal.GetFunctionPointerForDelegate(s_OnAdvertisementStoppedDelegate);
 
         internal static void CreateNative()
         {

@@ -16,7 +16,7 @@ To use Unity OpenXR: Meta 7.0, your project must meet the following requirements
 * [Android Build Support](xref:um-android-install-dependencies) module
 * AR Foundation 7.0.0-pre.1 or newer
 * OpenXR Plug-in 7.0.0-pre.1 or newer
-* XR Composition Layers 7.0.0-pre.1 or newer
+* XR Composition Layers 7.0.0-pre.2 or newer
 
 The Package Manager automatically installs required package dependencies if you don't already have them installed.
 

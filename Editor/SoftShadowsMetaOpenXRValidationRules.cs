@@ -11,10 +11,7 @@ namespace UnityEditor.XR.OpenXR.Features.Meta
     {
         const string k_Category = "Meta Quest Support";
         const string k_ValidationMessage = "[Optional] Soft shadows can negatively impact performance on Meta Quest, disabling soft shadows is recommended";
-        const string k_FixItMessage =
-@"When using the Built-In Render Pipeline, enable hard shadows only.
-
-When using the Universal Render Pipeline, open the Render Pipeline Asset in Editor for modification.";
+        const string k_FixItMessage = "Open the Universal Render Pipeline Asset in the Editor for modification.";
 
         [InitializeOnLoadMethod]
         static void AddSoftShadowsMetaOpenXRValidationRules()
@@ -42,11 +39,6 @@ When using the Universal Render Pipeline, open the Render Pipeline Asset in Edit
         {
             RenderPipelineAsset currentRenderPipelineAsset = GraphicsSettings.currentRenderPipeline;
 
-            // If current render pipeline is Built-In Render Pipeline
-            if (currentRenderPipelineAsset == null)
-            {
-                return QualitySettings.shadows == UnityEngine.ShadowQuality.All;
-            }
 #if URP_7_OR_NEWER
             UniversalRenderPipelineAsset urpAsset = currentRenderPipelineAsset as UniversalRenderPipelineAsset;
             if (urpAsset != null)
@@ -55,7 +47,6 @@ When using the Universal Render Pipeline, open the Render Pipeline Asset in Edit
             }
 #endif // URP_7_OR_NEWER
 
-            Debug.LogWarning("Unable to determine if soft shadows are enabled.");
             return false;
         }
 
@@ -63,12 +54,6 @@ When using the Universal Render Pipeline, open the Render Pipeline Asset in Edit
         {
             RenderPipelineAsset currentRenderPipelineAsset = GraphicsSettings.currentRenderPipeline;
 
-            // If current render pipeline is Built-In Render Pipeline
-            if (currentRenderPipelineAsset == null)
-            {
-                QualitySettings.shadows = UnityEngine.ShadowQuality.HardOnly;
-                return;
-            }
 #if URP_7_OR_NEWER
             UniversalRenderPipelineAsset urpAsset = currentRenderPipelineAsset as UniversalRenderPipelineAsset;
             if (urpAsset != null)

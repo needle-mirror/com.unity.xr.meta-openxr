@@ -642,7 +642,9 @@ namespace UnityEngine.XR.OpenXR.Features.Meta.Tests
             // first check for successful boundary retrieval
             NativeArray<Vector2> boundary1 = new NativeArray<Vector2>();
             mockRuntimeEnvironment.SetFunctionForInterceptor(TestConstants.k_XrGetSpaceBoundary2dFbFuncName, s_SpaceBoundary2DFBSuccessPtr);
+#pragma warning disable CS0618 // GetBoundary is deprecated but still supported, so keep test coverage
             planeSubsystem.GetBoundary(boundedPlane.trackableId, Allocator.TempJob, ref boundary1);
+#pragma warning restore CS0618
             Assert.IsTrue(boundary1.Length == TestPlanePoints.Length);
 
             // note: since we go from a right-handed coordinate system to a left-handed
@@ -835,7 +837,9 @@ namespace UnityEngine.XR.OpenXR.Features.Meta.Tests
             // first check for successful boundary retrieval
             NativeArray<Vector2> boundary1 = new NativeArray<Vector2>();
             mockRuntimeEnvironment.SetFunctionForInterceptor(TestConstants.k_XrGetSpaceBoundary2dFbFuncName, s_SpaceBoundary2DFBSuccessPtr);
+#pragma warning disable CS0618 // GetBoundary is deprecated but still supported, so keep test coverage
             planeSubsystem.GetBoundary(boundedPlane.trackableId, Allocator.TempJob, ref boundary1);
+#pragma warning restore CS0618
             Assert.IsTrue(boundary1.Length == TestPlanePoints.Length);
 
             // note: since we go from a right-handed coordinate system to a left-handed
@@ -949,7 +953,9 @@ namespace UnityEngine.XR.OpenXR.Features.Meta.Tests
 
             // retrieve boundary
             NativeArray<Vector2> boundary1 = new NativeArray<Vector2>();
+#pragma warning disable CS0618 // GetBoundary is deprecated but still supported, so keep test coverage
             planeSubsystem.GetBoundary(boundedPlane.trackableId, Allocator.TempJob, ref boundary1);
+#pragma warning restore CS0618
             Assert.IsTrue(boundary1.Length == METASpatialEntityRoomMesh.testRoomMeshIndices.Length);
 
             // For the sake of consistency, we will reverse the winding order just like we do with bounded2d planes.

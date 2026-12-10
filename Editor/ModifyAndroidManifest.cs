@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features.Meta;
-using Unity.XR.CompositionLayers;
 using Unity.XR.Management.AndroidManifest.Editor;
 
 namespace UnityEditor.XR.OpenXR.Features.Meta
@@ -79,8 +78,7 @@ namespace UnityEditor.XR.OpenXR.Features.Meta
                 }
             }
 
-            if ((arCameraFeature != null && arCameraFeature.enabled && arCameraFeature.passthroughPreSplashScreen)
-                || CompositionLayersRuntimeSettings.PassthroughSplashScreenEnabled)
+            if (arCameraFeature != null && arCameraFeature.enabled && arCameraFeature.passthroughPreSplashScreen)
             {
                 elementsToAdd.Add(
                     new ManifestElement

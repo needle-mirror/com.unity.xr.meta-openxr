@@ -27,8 +27,14 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
 
         delegate void AddAsyncDelegate(Guid requestId, XRResultStatus resultStatus, XRAnchor anchor);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly AddAsyncDelegate s_OnAddAsyncCompleteDelegate = OnAddAsyncComplete;
+
         internal static readonly IntPtr addAsyncCallback =
-            Marshal.GetFunctionPointerForDelegate((AddAsyncDelegate)OnAddAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnAddAsyncCompleteDelegate);
 
         internal static void CancelAllRequests()
         {

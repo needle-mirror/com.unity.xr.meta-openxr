@@ -18,18 +18,16 @@ The Passthrough camera captures real-time images of the external environment to 
 Meta Passthrough requires that your camera has a transparent background.
 
 > [!NOTE]
-> The Passthrough video is layered behind the image rendered by the scene camera. If you configure the camera's background color (or clear flags) to use a skybox or an opaque solid color, then the Passthrough video is covered up by the camera background.
+> The Passthrough video is layered behind the image rendered by the scene camera. If you configure the camera's background color to use a skybox or an opaque solid color, then the Passthrough video is covered up by the camera background.
 
 After you have completed the AR Foundation scene setup steps, follow these instructions to configure your scene to render with a transparent camera background:
 
 1. Locate the GameObject named **XR Origin** in your GameObject hierarchy. (Refer to [Scene setup](xref:arfoundation-scene-setup) in the AR Foundation manual for instructions on how to set up the scene if it doesn't already contain an **XR Origin**.)
 2. Expand the hierarchy to reveal the **Camera Offset** and **Main Camera** GameObjects.
 3. Inspect the **Main Camera** GameObject.
-4. Select from the following options. The options differ based on the render pipeline you're using:
-    * URP: In the **Environment** section, set the **Background Type** to **Solid Color**.
-    * Built-In Render Pipeline: Set **Clear Flags** to **Solid Color**.
+4. In the **Environment** section, set the **Background Type** to **Solid Color**.
     > [!IMPORTANT]
-    > In Unity 6.5 and newer, the Built-In Render Pipeline is deprecated and will be made obsolete in a future release. For more information, refer to [Migrating from the Built-In Render Pipeline to URP](https://docs.unity3d.com/6000.5/Documentation/Manual/urp/upgrading-from-birp.html) and [Render pipeline feature comparison](https://docs.unity3d.com/6000.5/Documentation/Manual/render-pipelines-feature-comparison.html).
+    > In Unity 7.0 and newer, the Built-In Render Pipeline isn't supported. For more information, refer to [Migrating from the Built-In Render Pipeline to URP](xref:um-upgrading-from-birp) and [Render pipeline feature comparison](xref:um-render-pipelines-feature-comparison).
 5. Select the **Background** color to open the color picker.
 
 ![Open the camera background color picker in the Inspector window.](../images/camera-background.png)<br/>*Camera background color picker in the Inspector window.*

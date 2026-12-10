@@ -33,8 +33,14 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
         unsafe delegate void SingleLoadAsyncDelegate(
             SerializableGuid requestId, void* resultsPtr, int sizeOfResult, int numResults);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly unsafe SingleLoadAsyncDelegate s_OnSingleLoadAsyncCompleteDelegate = OnSingleLoadAsyncComplete;
+
         static readonly unsafe IntPtr s_SingleLoadAsyncCallback =
-            Marshal.GetFunctionPointerForDelegate((SingleLoadAsyncDelegate)OnSingleLoadAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnSingleLoadAsyncCompleteDelegate);
 
         internal static void CancelAllRequests()
         {

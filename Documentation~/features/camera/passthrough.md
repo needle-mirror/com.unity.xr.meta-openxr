@@ -34,7 +34,9 @@ For more information, refer to [Composition Layer Splash Screen](xref:xr-layers-
 
 If your app uses Passthrough, you can enable Passthrough before the device displays the splash screen to enable a seamless Passthrough experience. This will override the default opaque startup screen, with a Passthrough background. For more information, visit [Passthrough Loading Screen](https://developers.meta.com/horizon/documentation/native/android/mobile-passthrough-loading-screens/) (Meta developer documentation).
 
-To do this, enable **Passthrough Pre Splash Screen** as follows:
+The pre-splash screen depends only on the **Passthrough Pre Splash Screen** setting. Setting the [Composition Layer Splash Screen](xref:xr-layers-splash-screen) background to Passthrough doesn't enable it.
+
+Enable **Passthrough Pre Splash Screen** as follows:
 
 1. Select the gear icon next to the **Meta Quest: Camera (Passthrough)** feature to configure Passthrough settings.
 2. Enable **Passthrough Pre Splash Screen**.
@@ -48,11 +50,11 @@ The following table outlines which components to add to your scene for Passthrou
 | **Component** | **Description** |
 | :------------ | :-------------- |
 | [AR Camera Manager component](xref:arfoundation-camera-components#ar-camera-manager-component) (Required) | To use Passthrough, you must have an AR Camera Manager component attached to your camera.<br/> Enable the AR Camera Manager component to enable Passthrough, and disable it to disable Passthrough. |
-| Camera background color (Required) | Passthrough requires that your Camera has a transparent background. To do this, set your **Background Color** (Universal Render Pipeline) or **Clear Flags** (Built-In Render Pipeline) to **Solid Color**, with the **Background** alpha channel value set to `0`. <br/> Refer to [Configure camera background for Passthrough](xref:meta-openxr-scene-setup#camera-background-passthrough) for step-by-step instructions. |
+| Camera background color (Required) | Passthrough requires that your Camera has a transparent background. To do this, set your **Background Color** (Universal Render Pipeline) to **Solid Color**, with the **Background** alpha channel value set to `0`. <br/> Refer to [Configure camera background for Passthrough](xref:meta-openxr-scene-setup#camera-background-passthrough) for step-by-step instructions. |
 | [AR Camera Background component](xref:arfoundation-camera-components#ar-camera-background-component) (Not required) | Meta Passthrough does not require the AR Camera Background component. If `ARCameraBackground` is in your scene, it will have no effect on Meta Quest devices. <br/> If your scene only targets Meta Quest devices, you can safely delete the AR Camera Background component from your XR Origin's **Main Camera** GameObject. |
 
 > [!IMPORTANT]
-> In Unity 6.5 and newer, the Built-In Render Pipeline is deprecated and will be made obsolete in a future release. For more information, refer to [Migrating from the Built-In Render Pipeline to URP](https://docs.unity3d.com/6000.5/Documentation/Manual/urp/upgrading-from-birp.html) and [Render pipeline feature comparison](https://docs.unity3d.com/6000.5/Documentation/Manual/render-pipelines-feature-comparison.html).
+> In Unity 7.0 and newer, the Built-In Render Pipeline isn't supported. For more information, refer to [Migrating from the Built-In Render Pipeline to URP](xref:um-upgrading-from-birp) and [Render pipeline feature comparison](xref:um-render-pipelines-feature-comparison).
 
 ## Troubleshooting issues with Passthrough configuration
 

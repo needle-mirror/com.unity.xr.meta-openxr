@@ -81,6 +81,22 @@ Refer to the table below to understand the mapping between AR Foundation's class
 | InnerWallFace         |                          | XR_SEMANTIC_LABEL_INNER_WALL_FACE_META        |
 | Other                 | OTHER                    |                                               |
 
+<a id="plane-geometry"></a>
+
+## Plane geometry
+
+The type of [Plane geometry](xref:arfoundation-plane-geometry) that this package supplies depends on your [plane provider type](#plane-provider-type), as described in the following table:
+
+| **Meta plane provider type** | **Boundary vertices** | **Triangle mesh** |
+| :--------------------------- | :-------------------: | :---------------: |
+| `Xr Fb Scene`                | Yes                   | No                |
+| `Xr Meta Spatial Entity Room Mesh` | No              | Yes               |
+
+[XRPlaneSubsystemDescriptor.supportedGeometry](xref:UnityEngine.XR.ARSubsystems.XRPlaneSubsystemDescriptor.supportedGeometry) reports `TriangleMesh` when you set the plane provider type to `Xr Meta Spatial Entity Room Mesh`, and `BoundaryVertices` otherwise.
+
+> [!TIP]
+> To prevent raycasts from hitting cut-out regions of a plane, use [PlaneWithinMesh](xref:UnityEngine.XR.ARSubsystems.TrackableType.PlaneWithinMesh) with the `Xr Meta Spatial Entity Room Mesh` plane provider type. Refer to [Raycast against plane geometry](xref:arfoundation-plane-geometry#raycast-against-plane-geometry) to learn more.
+
 ## Native pointer
 
 [XRPlane.nativePtr](xref:UnityEngine.XR.ARSubsystems.XRPlane.nativePtr) values returned by this package contain a pointer to the following struct:

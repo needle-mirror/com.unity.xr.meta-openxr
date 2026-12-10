@@ -1,0 +1,27 @@
+{
+  "name": "Unity.XR.MetaOpenXR.AdaptivePerformance",
+  "rootNamespace": "UnityEngine.XR.OpenXR.Features.Meta.AdaptivePerformance",
+  "references": [
+    "Unity.AdaptivePerformance.Google.Android"
+  ],
+  "includePlatforms": [
+    "Android",
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ADAPTIVE_PERFORMANCE_ANDROID_6_0_0_OR_NEWER"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.adaptiveperformance.google.android",
+      "expression": "6.0.0",
+      "define": "ADAPTIVE_PERFORMANCE_ANDROID_6_0_0_OR_NEWER"
+    }
+  ],
+  "noEngineReferences": false
+}

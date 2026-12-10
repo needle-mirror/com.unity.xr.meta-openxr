@@ -32,6 +32,16 @@ namespace UnityEditor.XR.OpenXR.Features.Meta
                 EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android;
         }
 
+        // Unlike IsMetaOpenXRTheActiveBuildTarget, doesn't need AR Session, so it covers VR apps too.
+        internal static bool IsMetaQuestTheActiveBuildTarget()
+        {
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+                return false;
+
+            var metaQuestFeature = FeatureHelpers.GetFeatureWithIdForBuildTarget(BuildTargetGroup.Android, MetaQuestFeature.featureId);
+            return metaQuestFeature != null && metaQuestFeature.enabled && IsLoaderActiveForBuildTarget<OpenXRLoader>(BuildTargetGroup.Android);
+        }
+
         internal static bool IsLoaderActiveForBuildTarget<TLoader>(BuildTargetGroup buildTarget)
         {
             if (s_AllSettings == null && !TryLoadSettings(out s_AllSettings))

@@ -50,10 +50,31 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
             int bytesCount,
             SerializableGuid advertisementId);
 
-        static readonly IntPtr s_StartAsyncCallback = Marshal.GetFunctionPointerForDelegate((StartAsyncDelegate)OnStartAsyncComplete);
-        static readonly IntPtr s_StopAsyncCallback = Marshal.GetFunctionPointerForDelegate((StopDelegate)OnStopAsyncComplete);
-        static readonly IntPtr s_DiscoveryStoppedCallback = Marshal.GetFunctionPointerForDelegate((StopDelegate)OnDiscoveryStopped);
-        static readonly unsafe IntPtr s_MessageDiscoveredCallback = Marshal.GetFunctionPointerForDelegate((MessageDiscoveredDelegate)OnMessageDiscovered);
+        // The delegates are kept alive while native code holds their function pointers.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StartAsyncDelegate s_OnStartAsyncCompleteDelegate = OnStartAsyncComplete;
+
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StopDelegate s_OnStopAsyncCompleteDelegate = OnStopAsyncComplete;
+
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly StopDelegate s_OnDiscoveryStoppedDelegate = OnDiscoveryStopped;
+
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly unsafe MessageDiscoveredDelegate s_OnMessageDiscoveredDelegate = OnMessageDiscovered;
+
+        static readonly IntPtr s_StartAsyncCallback = Marshal.GetFunctionPointerForDelegate(s_OnStartAsyncCompleteDelegate);
+        static readonly IntPtr s_StopAsyncCallback = Marshal.GetFunctionPointerForDelegate(s_OnStopAsyncCompleteDelegate);
+        static readonly IntPtr s_DiscoveryStoppedCallback = Marshal.GetFunctionPointerForDelegate(s_OnDiscoveryStoppedDelegate);
+        static readonly unsafe IntPtr s_MessageDiscoveredCallback = Marshal.GetFunctionPointerForDelegate(s_OnMessageDiscoveredDelegate);
 
         internal static void Create()
         {

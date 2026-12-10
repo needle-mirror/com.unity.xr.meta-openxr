@@ -38,8 +38,14 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
         unsafe delegate void BatchSaveAsyncDelegate(
             SerializableGuid requestId, void* resultsPtr, int sizeOfResult, int numResults);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly unsafe BatchSaveAsyncDelegate s_OnBatchSaveAsyncCompleteDelegate = OnBatchSaveAsyncComplete;
+
         static readonly unsafe IntPtr s_CompletedCallback =
-            Marshal.GetFunctionPointerForDelegate((BatchSaveAsyncDelegate)OnBatchSaveAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnBatchSaveAsyncCompleteDelegate);
 
         internal static void CancelAllRequests()
         {

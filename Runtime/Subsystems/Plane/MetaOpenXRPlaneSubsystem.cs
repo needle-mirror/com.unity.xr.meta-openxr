@@ -80,6 +80,67 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
 
             public override void Destroy() => NativeApi.Destroy();
 
+            public override unsafe XRPlaneGeometry GetPlaneGeometry(TrackableId trackableId)
+            {
+                NativeApi.GetPlaneGeometry(in trackableId, out var nativeGeometry);
+
+                // Planes from the XR_FB_scene provider type supply a boundary polygon only
+                if (nativeGeometry.boundaryVertices != null)
+                {
+                    var boundaryVertices = WrapNativeBuffer<Vector2>(
+                        nativeGeometry.boundaryVertices, nativeGeometry.boundaryVertexCount);
+
+                    FlipBoundaryWindingOrder(boundaryVertices);
+                    return new XRPlaneGeometry(boundaryVertices, default, default);
+                }
+
+                // Planes from the room mesh provider type supply a triangle mesh only
+                if (nativeGeometry.meshIndices == null)
+                    return default;
+
+                var meshVertices = WrapNativeBuffer<Vector2>(
+                    nativeGeometry.meshVertices, nativeGeometry.meshVertexCount);
+                var meshIndices = WrapNativeBuffer<int>(
+                    nativeGeometry.meshIndices, nativeGeometry.meshIndexCount);
+
+                return new XRPlaneGeometry(default, meshVertices, meshIndices);
+            }
+
+            static unsafe NativeArray<T> WrapNativeBuffer<T>(void* buffer, uint length) where T : struct
+            {
+                int lengthAsInt = (int)length;
+
+                if (lengthAsInt < 0)
+                {
+                    throw new OverflowException("Exceeded the maximum number of plane geometry elements.");
+                }
+
+                var array = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<T>(
+                    buffer, lengthAsInt, Allocator.None);
+
+#if ENABLE_UNITY_COLLECTIONS_CHECKS
+                NativeArrayUnsafeUtility.SetAtomicSafetyHandle(
+                    ref array, AtomicSafetyHandle.GetTempUnsafePtrSliceHandle());
+#endif
+
+                return array;
+            }
+
+            /// <summary>
+            /// Must match <c>UXRPlaneGeometry</c> in <c>PlaneTypes.h</c>.
+            /// </summary>
+            [StructLayout(LayoutKind.Sequential)]
+            unsafe struct NativePlaneGeometry
+            {
+                public void* boundaryVertices;
+                public uint boundaryVertexCount;
+                public void* meshVertices;
+                public uint meshVertexCount;
+                public void* meshIndices;
+                public uint meshIndexCount;
+            }
+
+            [Obsolete]
             public override unsafe void GetBoundary(
                 TrackableId trackableId,
                 Allocator allocator,
@@ -144,8 +205,24 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
                     supportsVerticalPlaneDetection = true,
                     supportsArbitraryPlaneDetection = true,
                     supportsBoundaryVerticesDelegate = () => true,
-                    supportsClassificationDelegate = () => true
+                    supportsClassificationDelegate = () => true,
+                    supportedGeometryDelegate = GetSupportedGeometry
                 });
+            }
+
+            static PlaneGeometryType GetSupportedGeometry()
+            {
+                var arPlaneFeature = OpenXRSettings.Instance?.GetFeature<ARPlaneFeature>();
+
+                // Every plane from the room mesh provider type has a triangle mesh, either from the runtime or
+                // triangulated from the boundary
+                if (arPlaneFeature != null
+                    && arPlaneFeature.planeProviderType == PlaneProviderType.XrMetaSpatialEntityRoomMesh)
+                {
+                    return PlaneGeometryType.TriangleMesh;
+                }
+
+                return PlaneGeometryType.BoundaryVertices;
             }
 
             static class NativeApi
@@ -186,6 +263,10 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
 
                 [DllImport(Constants.k_ARFoundationLibrary, EntryPoint = "UnityOpenXRMeta_Plane_GetBoundaryVertexData")]
                 public static extern unsafe void GetBoundaryVertexData(in TrackableId trackableId, void* boundary, int numVertices);
+
+                [DllImport(Constants.k_ARFoundationLibrary, EntryPoint = "UnityOpenXRMeta_Plane_GetPlaneGeometry")]
+                public static extern void GetPlaneGeometry(
+                    in TrackableId trackableId, out NativePlaneGeometry geometry);
 
                 [DllImport(Constants.k_ARFoundationLibrary, EntryPoint = "UnityOpenXRMeta_Plane_ReleaseChanges")]
                 public static extern void ReleaseChanges();

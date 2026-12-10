@@ -158,8 +158,14 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
 
         delegate void BoundaryVisibilityChangedDelegate(XrBoundaryVisibility visibility);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly BoundaryVisibilityChangedDelegate s_OnBoundaryVisibilityChangedDelegate = OnBoundaryVisibilityChanged;
+
         static readonly IntPtr s_BoundaryVisibilityCallback =
-            Marshal.GetFunctionPointerForDelegate((BoundaryVisibilityChangedDelegate)OnBoundaryVisibilityChanged);
+            Marshal.GetFunctionPointerForDelegate(s_OnBoundaryVisibilityChangedDelegate);
 
         [MonoPInvokeCallback(typeof(BoundaryVisibilityChangedDelegate))]
         static void OnBoundaryVisibilityChanged(XrBoundaryVisibility visibility)

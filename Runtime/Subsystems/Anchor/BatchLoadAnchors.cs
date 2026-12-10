@@ -39,14 +39,26 @@ namespace UnityEngine.XR.OpenXR.Features.Meta
         unsafe delegate void BatchLoadAsyncDelegate(
             SerializableGuid requestId, void* resultsPtr, int sizeOfResult, int numResults);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly unsafe BatchLoadAsyncDelegate s_OnBatchLoadAsyncCompleteDelegate = OnBatchLoadAsyncComplete;
+
         static readonly unsafe IntPtr s_CompletedCallback =
-            Marshal.GetFunctionPointerForDelegate((BatchLoadAsyncDelegate)OnBatchLoadAsyncComplete);
+            Marshal.GetFunctionPointerForDelegate(s_OnBatchLoadAsyncCompleteDelegate);
 
         unsafe delegate void IncrementalResultsDelegate(
             SerializableGuid requestId, void* resultsPtr, int sizeOfResult, int numResults);
 
+        // Keeps the delegate alive while native code holds its function pointer.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
+        static readonly unsafe IncrementalResultsDelegate s_OnIncrementalLoadResultsAvailableDelegate = OnIncrementalLoadResultsAvailable;
+
         static readonly unsafe IntPtr s_IncrementalCallback =
-            Marshal.GetFunctionPointerForDelegate((IncrementalResultsDelegate)OnIncrementalLoadResultsAvailable);
+            Marshal.GetFunctionPointerForDelegate(s_OnIncrementalLoadResultsAvailableDelegate);
 
         internal static void CancelAllRequests()
         {
