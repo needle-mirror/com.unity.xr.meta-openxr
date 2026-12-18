@@ -79,8 +79,10 @@ namespace UnityEditor.XR.OpenXR.Features.Meta
                 }
             }
 
+#pragma warning disable CS0618
             if ((arCameraFeature != null && arCameraFeature.enabled && arCameraFeature.passthroughPreSplashScreen)
                 || CompositionLayersRuntimeSettings.PassthroughSplashScreenEnabled)
+#pragma warning restore CS0618
             {
                 elementsToAdd.Add(
                     new ManifestElement

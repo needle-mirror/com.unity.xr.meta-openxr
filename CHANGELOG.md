@@ -8,15 +8,13 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [2.7.1] - 2026-12-18
+
+### Fixed
+
+* Fixed obsolete warnings when using XR Composition Layers 2.7.0 or newer.
+
 ## [2.7.0] - 2026-10-16
-
-### Added
-
-### Changed
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -25,8 +23,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Fixed compiler warnings from usages of APIs that are deprecated as of AR Foundation 6.7.
 - Fixed an issue where `ColocationDiscoveryFeature.advertisementState` and `ColocationDiscoveryFeature.discoveryState` weren't reset when the OpenXR instance was destroyed, which caused later calls to start colocation advertisement or discovery to fail with a validation error after XR was restarted, or after re-entering Play mode with domain reload disabled.
 - Fixed an issue where the passthrough composition layer didn't destroy its native passthrough handles when the OpenXR session ended, and could later try to destroy handles from a previous session after XR was restarted or after re-entering Play mode with domain reload disabled.
-
-### Security
 
 ## [2.6.1] - 2026-08-20
 
@@ -265,8 +261,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Fixed an issue where trackable poses would fail to update when the OpenXR runtime returned valid but untracked data.
 - Fixed an issue where planes that should be classified as `WallArt` were classified as `Other`.
-
-### Security
 
 ## [2.0.0-pre.1] - 2024-03-15
 
